@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic
+pandas
+numpy
+joblib
+# Install the SAME scikit-learn version you trained the model with
+scikit-learn

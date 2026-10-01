@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New assessment – Pain Score</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;550;600;650;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 20%27 fill=%27none%27 stroke=%27%230b7a85%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M1 11h8l3-8 5 15 4-10 2 3h10%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 34 20" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 11h8l3-8 5 15 4-10 2 3h10"/></svg> Pain Score</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">New assessment</a>
+      <a href="history.html">History</a>
+    </nav>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <h1>New assessment</h1>
+      <p class="lede">Enter the patient's details and the sensor readings. The AI model estimates a pain score from 0 to 10.</p>
+    </div>
+
+    <div id="form-error" class="alert" role="alert" hidden></div>
+
+    <form id="intake-form" novalidate>
+      <section class="panel" aria-labelledby="patient-title">
+        <div class="panel-head">
+          <h2 id="patient-title">Patient</h2>
+        </div>
+        <div class="patient-grid">
+          <div class="field">
+            <label for="patient_name">Full name</label>
+            <input id="patient_name" name="patient_name" type="text" autocomplete="off" maxlength="100">
+            <p class="error" id="patient_name-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="age">Age</label>
+            <div class="input-unit">
+              <input id="age" name="age" type="number" inputmode="numeric" min="0" max="120" step="1">
+              <span class="unit" aria-hidden="true">years</span>
+            </div>
+            <p class="error" id="age-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="disease">Disease</label>
+            <select id="disease" name="disease">
+              <option value="" selected disabled>Choose from the list</option>
+            </select>
+            <p class="error" id="disease-err" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="signals-title">
+        <div class="panel-head">
+          <h2 id="signals-title">Sensor readings</h2>
+          <p>All seven values are required. "Typical" shows the range the model was trained on.</p>
+        </div>
+        <div id="signals-grid" class="signals-grid"></div>
+      </section>
+
+      <div class="actions">
+        <button id="confirm-btn" class="btn btn-primary" type="submit">Confirm and predict pain score</button>
+        <button class="btn btn-secondary" type="reset">Clear form</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/intake.js"></script>
+</body>
+</html>

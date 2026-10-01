@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pain Score Adjustment Calculator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f5f7;--card:#fff;--ink:#14232b;--mute:#5d6f78;--line:#d7e0e5;--acc:#0e6b73;--accbg:#e2f1f2;--warn:#8a5a00;--warnbg:#fff3d6;--hot:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1f;--card:#17262d;--ink:#e6eef1;--mute:#93a8b1;--line:#2a3e47;--acc:#5cc2c9;--accbg:#173b40;--warn:#f1c25e;--warnbg:#3a2e10;--hot:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0f1a1f;--card:#17262d;--ink:#e6eef1;--mute:#93a8b1;--line:#2a3e47;--acc:#5cc2c9;--accbg:#173b40;--warn:#f1c25e;--warnbg:#3a2e10;--hot:#ff8a80}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+header{padding:20px 20px 4px;max-width:1180px;margin:auto}
+h1{font-size:22px;margin:0 0 2px;font-weight:600}header p{margin:0;color:var(--mute);font-size:13px}
+main{max-width:1180px;margin:auto;padding:16px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px;font-weight:600}
+h3{font-size:13px;margin:14px 0 6px;color:var(--acc);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:3px}
+input[type=text],input[type=number],input[type=date]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+input:focus-visible,button:focus-visible,.opt:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:1px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 11px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.tabs .n{font-weight:600;margin-left:4px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:8px 10px;cursor:pointer;background:var(--bg)}
+.opt:has(input:checked){background:var(--accbg);border-color:var(--acc)}
+.opt input{margin-top:3px;accent-color:var(--acc)}
+.opt b{font-weight:500;display:block}.opt small{color:var(--mute);display:block;font-size:12px}
+.opt .x{margin-left:auto;font-weight:600;color:var(--acc);white-space:nowrap}
+.hid{display:none}
+aside{position:sticky;top:12px}
+.big{font-size:64px;line-height:1;font-weight:600;color:var(--acc);margin:4px 0}
+.big span{font-size:22px;color:var(--mute);font-weight:400}
+.row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-top:1px solid var(--line)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.sig{font-size:13px;margin:7px 0}.sig div{display:flex;justify-content:space-between}
+.sig.low .v{color:var(--warn);font-weight:600}
+.flag{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:7px 10px;font-size:13px;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.chips span{background:var(--accbg);color:var(--acc);border-radius:12px;padding:2px 9px;font-size:12px}
+.cap{color:var(--hot);font-size:12px;margin:4px 0}
+.btns{display:flex;gap:8px;margin-top:12px}.btns button{flex:1;font:inherit;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btns .p{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{position:static;order:-1}}
+@media print{.tabs,.btns,.list .opt:not(:has(input:checked)){display:none!important}aside{position:static}main{display:block}}
+</style></head><body>
+<header><h1>Pain Score Adjustment Calculator</h1><p>Decision support for the clinician only. Coefficients are illustrative starting values and must be validated by the doctor.</p></header>
+<main>
+<div>
+<section><h2>Patient and base score</h2>
+<div class="grid">
+<label class="f">Patient name<input type="text" id="pn"></label>
+<label class="f">Patient ID<input type="text" id="pid"></label>
+<label class="f">Age<input type="number" id="age" min="0" max="120"></label>
+<label class="f">Date<input type="date" id="dt"></label>
+<label class="f">Base pain score (0–10)<input type="number" id="base" min="0" max="10" step="0.1" value="5"></label>
+<label class="f">Combined multiplier cap<input type="number" id="cap" min="1" max="3" step="0.05" value="1.6"></label>
+</div></section>
+<section><h2>Select the patient's conditions</h2>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="panels"></div></section>
+</div>
+<aside><section aria-live="polite">
+<h2>Result</h2>
+<div class="big" id="score">–<span> / 10</span></div>
+<div class="row"><span>Base score</span><b id="rb"></b></div>
+<div class="row"><span>Conditions selected</span><b id="rc"></b></div>
+<div class="row"><span>Raw combined multiplier</span><b id="rr"></b></div>
+<div class="row"><span>Applied multiplier</span><b id="ra"></b></div>
+<div class="cap" id="capmsg"></div>
+<div class="chips" id="chips"></div>
+<h3>Signal weights</h3><div id="sigs"></div>
+<h3>Safety flags</h3><div id="flags"></div>
+<div class="btns"><button id="reset">Reset patient</button><button class="p" onclick="print()">Print</button></div>
+<p class="note">Adjusted score = base × applied multiplier (product of selected multipliers, limited by the cap), max 10. Signal weights feed the sensor model and do not change this score. When several conditions affect a signal, the lowest weight is used.</p>
+</section></aside>
+</main>
+<script>
+const M=[
+["A: Amplifies pain sensitivity",[
+["Fibromyalgia","Central sensitization, pain amplified",1.3],["Chronic fatigue syndrome","Heightened pain sensitivity",1.15],["Rheumatoid arthritis","Inflammatory pain, flares",1.25],["Osteoarthritis","Chronic joint pain, movement-dependent",1.15],["Ankylosing spondylitis / psoriatic arthritis","Inflammatory back and joint pain",1.2],["Lupus (SLE)","Joint and muscle pain, flares",1.2],["Gout","Acute severe episodic pain",1.25],["Osteoporosis with fractures","Skeletal pain",1.15],["Endometriosis / dysmenorrhea / pelvic pain","Chronic pelvic pain",1.25],["Migraine / chronic headache","Neurological pain sensitivity",1.15],["IBS / Crohn's / ulcerative colitis","Visceral hypersensitivity",1.15],["Chronic pancreatitis","Severe visceral pain",1.3],["Sickle cell disease","Vaso-occlusive crises",1.3],["Complex regional pain syndrome (CRPS)","Disproportionate pain",1.3],["Chronic low back pain / disc herniation / sciatica","Persistent musculoskeletal and radicular pain",1.2],["Temporomandibular disorder","Chronic facial pain",1.1],["Interstitial cystitis","Chronic bladder pain",1.2],["Cancer (active, bone metastases)","Tumor and treatment-related pain",1.3],["Post-surgical or post-traumatic status","Acute and chronic pain",1.2],["Multiple sclerosis","Neuropathic pain, spasms",1.2],["Shingles / post-herpetic neuralgia","Severe neuropathic pain",1.3],["Trigeminal neuralgia","Extreme paroxysmal pain",1.3],["Hypothyroidism","Muscle and joint aches",1.1],["Vitamin D deficiency","Musculoskeletal pain",1.1],["Anemia (iron deficiency)","Fatigue and reduced pain tolerance",1.1],["Sleep apnea / insomnia","Reduced pain threshold",1.1]]],
+["B: Psychiatric, amplifies reported pain",[
+["Major depression","",1.2],["Generalized anxiety disorder","",1.15],["PTSD","",1.2],["Panic disorder","",1.15],["Somatic symptom disorder","",1.25],["Bipolar disorder","",1.1],["Chronic stress or burnout","",1.1],["Substance use disorder","Opioid tolerance and hyperalgesia",1.2]]],
+["C: Blunts perception or reporting",[
+["Diabetic peripheral neuropathy","Reduced sensation, pain under-felt",1.25],["Diabetes (long-standing)","Silent ischemia and neuropathy",1.15],["Alcoholic neuropathy","Reduced sensation",1.2],["Spinal cord injury","Altered sensation",1.25],["Stroke (prior)","Altered pain processing",1.15],["Parkinson's disease","Altered perception, communication issues",1.15],["Dementia / Alzheimer's","Under-reporting; use observational scale (PAINAD)",1.3],["Delirium","Unreliable self-report",1.3],["Intellectual disability","Unreliable self-report",1.2],["Leprosy (Hansen's disease)","Loss of sensation",1.25],["Congenital insensitivity to pain","Absent pain signaling",1.3],["Chronic opioid use","Tolerance masks or distorts scores",1.2]]]];
+const SIG=["HR","HRV","BVP","EDA","Skin temp","BP","Resp / SpO2"];
+const S=[["Beta-blockers","HR, BP blunted","0.5,1,1,1,1,0.5,1"],["Calcium channel blockers","HR, BP","0.5,1,1,1,1,0.5,1"],["Atrial fibrillation / arrhythmias","HR, HRV, BVP unreliable","0.5,0.5,0.5,1,1,1,1"],["Pacemaker","HR fixed, ignore HR","0,0,1,1,1,1,1"],["Heart failure","HR, BP, BVP","0.5,1,0.5,1,1,0.5,1"],["Autonomic neuropathy (diabetic)","HR, EDA, HRV blunted","0.5,0.5,1,0.5,1,1,1"],["Hypertension (uncontrolled)","Baseline BP and HR elevated","1,1,1,1,1,0.7,1"],["Hyperthyroidism","HR high, temp elevated","0.7,1,1,1,0.7,1,1"],["Hypothyroidism (signal effect)","HR low, temp low","0.7,1,1,1,0.7,1,1"],["Anxiety disorders (signal effect)","HR, EDA elevated independent of pain","0.7,1,1,0.7,1,1,1"],["Fever / infection / sepsis","Temp, HR elevated","0.7,1,1,1,0.5,1,1"],["Raynaud's / peripheral vascular disease","Skin temp, BVP altered","1,1,0.5,1,0.5,1,1"],["Hyperhidrosis","EDA elevated","1,1,1,0.5,1,1,1"],["Dry skin conditions (eczema, scleroderma)","EDA blunted","1,1,1,0.5,1,1,1"],["COPD / asthma / lung disease","SpO2, respiratory rate, HR","0.7,1,1,1,1,1,0.5"],["Obesity","BVP, BP measurement accuracy","1,1,0.8,1,1,0.8,1"],["Anemia (signal effect)","HR elevated, BVP","0.7,1,0.8,1,1,1,1"],["Anticholinergics, TCAs, stimulants","HR, EDA","0.7,1,1,0.7,1,1,1"],["Caffeine or nicotine (recent)","HR, BP, EDA","0.7,1,1,0.7,1,0.7,1"]].map(r=>[r[0],r[1],r[2].split(",").map(Number)]);
+const F=[["Chronic kidney disease","Limits NSAID use"],["Liver disease","Limits paracetamol and opioid dosing"],["Peptic ulcer or GI bleeding history","Limits NSAIDs"],["Pregnancy or breastfeeding","Medication and imaging restrictions"],["Respiratory depression risk (sleep apnea, COPD, on opioids)","Caution with opioids and sedatives"],["Allergies to analgesics","Avoid the relevant drug class"],["Elderly frailty (age ≥ 75)","Dose reduction, fall and delirium risk"],["Pediatric patient","Switch to FLACC or Wong-Baker scale"]];
+const $=id=>document.getElementById(id);
+const tabs=[...M.map(g=>({t:g[0],k:"m",items:g[1].map(x=>({n:x[0],d:x[1],x:x[2]}))})),
+{t:"D: Signal weights",k:"s",items:S.map(x=>({n:x[0],d:x[1],w:x[2]}))},
+{t:"Safety flags",k:"f",items:F.map(x=>({n:x[0],d:x[1]}))}];
+const sel=tabs.map(t=>new Set());let cur=0;
+const FRAIL=6,PED=7;
+function render(){
+ $("tabs").innerHTML=tabs.map((t,i)=>`<button role="tab" aria-selected="${i==cur}" data-i="${i}">${t.t.replace(/^[A-D]: /,"")}<span class="n">${sel[i].size||""}</span></button>`).join("");
+ $("panels").innerHTML=tabs.map((t,i)=>`<div class="list ${i==cur?"":"hid"}">${t.items.map((c,j)=>`<label class="opt"><input type="checkbox" data-t="${i}" data-j="${j}" ${sel[i].has(j)?"checked":""}><span><b>${c.n}</b><small>${c.d||""}</small></span>${c.x?`<span class="x">×${c.x}</span>`:""}</label>`).join("")}</div>`).join("");
+ calc();
+}
+function calc(){
+ const base=Math.min(10,Math.max(0,parseFloat($("base").value)||0)),cap=Math.max(1,parseFloat($("cap").value)||1);
+ let raw=1,n=0,names=[];
+ tabs.forEach((t,i)=>{if(t.k=="m")sel[i].forEach(j=>{raw*=t.items[j].x;n++;names.push(t.items[j].n)})});
+ const app=Math.min(raw,cap),sc=Math.min(10,base*app);
+ $("score").innerHTML=sc.toFixed(1)+"<span> / 10</span>";
+ $("rb").textContent=base;$("rc").textContent=n;$("rr").textContent=raw.toFixed(3);$("ra").textContent=app.toFixed(3);
+ $("capmsg").textContent=raw>cap?`Multiplier capped at ${cap}.`:(base*app>10?"Score limited to 10.":"");
+ $("chips").innerHTML=names.map(x=>`<span>${x}</span>`).join("");
+ const w=SIG.map(()=>1);let sn=0;
+ tabs.forEach((t,i)=>{if(t.k=="s")sel[i].forEach(j=>{sn++;t.items[j].w.forEach((v,k)=>w[k]=Math.min(w[k],v))})});
+ $("sigs").innerHTML=SIG.map((s,k)=>`<div class="sig ${w[k]<1?"low":""}"><div><span>${s}</span><span class="v">${w[k]}</span></div><div class="bar"><i style="width:${w[k]*100}%"></i></div></div>`).join("");
+ const age=parseFloat($("age").value),fl=new Set(sel[tabs.length-1]);
+ if(age>=75)fl.add(FRAIL);if(age<18)fl.add(PED);
+ $("flags").innerHTML=fl.size?[...fl].map(j=>`<div class="flag"><b>${F[j][0]}</b><br>${F[j][1]}</div>`).join(""):'<span class="note">None selected.</span>';
+}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){cur=+b.dataset.i;render()}};
+$("panels").onchange=e=>{const c=e.target,s=sel[c.dataset.t];c.checked?s.add(+c.dataset.j):s.delete(+c.dataset.j);
+ $("tabs").querySelectorAll(".n")[c.dataset.t].textContent=s.size||"";calc()};
+["base","cap","age"].forEach(i=>$(i).oninput=calc);
+$("reset").onclick=()=>{sel.forEach(s=>s.clear());["pn","pid","age"].forEach(i=>$(i).value="");$("base").value=5;$("dt").valueAsDate=new Date();render()};
+$("dt").valueAsDate=new Date();render();
+</script></body></html>

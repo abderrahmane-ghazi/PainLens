@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History – Pain Score</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;550;600;650;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 20%27 fill=%27none%27 stroke=%27%230b7a85%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M1 11h8l3-8 5 15 4-10 2 3h10%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 34 20" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 11h8l3-8 5 15 4-10 2 3h10"/></svg> Pain Score</a>
+    <nav aria-label="Main">
+      <a href="index.html">New assessment</a>
+      <a href="history.html" aria-current="page">History</a>
+    </nav>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <h1>History</h1>
+      <p class="lede">Assessments made on this computer. They are stored in this browser only and are not sent anywhere else.</p>
+    </div>
+
+    <section class="panel" aria-label="Past assessments">
+      <div class="toolbar">
+        <p id="history-count" class="hint" role="status"></p>
+        <button id="clear-btn" class="btn btn-danger btn-small" type="button" hidden>Delete all</button>
+      </div>
+
+      <div id="history-table" class="table-wrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Patient</th>
+              <th scope="col" class="num">Age</th>
+              <th scope="col">Disease</th>
+              <th scope="col">Score</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+
+      <div id="history-empty" class="empty">
+        <p>No assessments yet. Each prediction you confirm will appear here.</p>
+        <a class="btn btn-primary" href="index.html">New assessment</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

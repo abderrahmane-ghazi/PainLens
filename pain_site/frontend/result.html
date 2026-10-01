@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pain score result – Pain Score</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;550;600;650;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 20%27 fill=%27none%27 stroke=%27%230b7a85%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M1 11h8l3-8 5 15 4-10 2 3h10%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 34 20" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 11h8l3-8 5 15 4-10 2 3h10"/></svg> Pain Score</a>
+    <nav aria-label="Main">
+      <a href="index.html">New assessment</a>
+      <a href="history.html">History</a>
+    </nav>
+  </header>
+  <main class="page">
+    <div id="no-result" class="panel empty" hidden>
+      <p>There is no result to show yet. Start an assessment to get a pain score.</p>
+      <a class="btn btn-primary" href="index.html">New assessment</a>
+    </div>
+
+    <div id="result-content" hidden>
+      <div class="page-head">
+        <h1>Pain score result</h1>
+      </div>
+
+      <div id="range-notice" class="notice" role="status" hidden style="margin-bottom:1.25rem"></div>
+
+      <div class="result-layout">
+        <section class="panel patient-card" aria-labelledby="patient-title">
+          <div class="panel-head"><h2 id="patient-title">Patient</h2></div>
+          <dl>
+            <div><dt>Name</dt><dd id="p-name"></dd></div>
+            <div><dt>Age</dt><dd id="p-age"></dd></div>
+            <div><dt>Disease</dt><dd id="p-disease"></dd></div>
+            <div><dt>Assessed</dt><dd id="p-date"></dd></div>
+          </dl>
+        </section>
+
+        <section class="panel score-panel" aria-labelledby="score-title">
+          <h2 id="score-title" class="no-print" style="margin-bottom:.75rem">Predicted pain score</h2>
+          <div class="score-head">
+            <span id="score-number" class="score-number"></span>
+            <span class="score-of">out of 10</span>
+          </div>
+          <p id="score-label" class="score-label"></p>
+          <p id="score-detail" class="score-detail"></p>
+
+          <div class="scale" role="img" aria-label="Pain scale from 0 to 10 with the predicted score marked">
+            <div class="scale-track"></div>
+            <div id="scale-marker" class="scale-marker"></div>
+            <div id="scale-ticks" class="scale-ticks"></div>
+          </div>
+          <div class="scale-zones" aria-hidden="true"><span>No pain</span><span>Severe pain</span></div>
+        </section>
+      </div>
+
+      <section class="panel signals-panel" aria-labelledby="signals-title">
+        <div class="panel-head"><h2 id="signals-title">Readings used</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Signal</th><th scope="col" class="num">Value</th><th scope="col" class="num">Typical range</th></tr>
+            </thead>
+            <tbody id="signals-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">New assessment</a>
+        <button id="print-btn" class="btn btn-secondary" type="button">Print result</button>
+        <a class="btn btn-secondary" href="history.html">View history</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/result.js"></script>
+</body>
+</html>
